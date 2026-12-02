@@ -5,7 +5,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { List, X, ShoppingBag, Heart, ArrowRight } from "@phosphor-icons/react";
-import AnnouncementBar from "@/components/ui/AnnouncementBar";
 import CartDrawer from "@/components/ui/CartDrawer";
 import { useCart } from "@/context/CartContext";
 
@@ -46,7 +45,6 @@ export default function Navbar() {
   return (
     <>
       <div className="fixed top-0 left-0 right-0 z-50">
-        <AnnouncementBar />
         <header className={`transition-all duration-500 ${scrolled ? "bg-matte-black/95 backdrop-blur-md border-b border-champagne-gold/20" : "bg-transparent"}`}>
           <div className="max-w-7xl mx-auto px-6 lg:px-12 h-20 flex items-center justify-between">
             {/* Logo */}

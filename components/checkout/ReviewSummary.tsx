@@ -52,17 +52,7 @@ export default function ReviewSummary({ totals }: Props) {
       </div>
 
       <div className="px-6 py-5 border-t border-champagne-gold/15 space-y-1.5 text-sm font-sans">
-        <div className="flex justify-between text-champagne-white/50">
-          <span>Subtotal</span>
-          <span>৳{totals.subtotal.toLocaleString()}</span>
-        </div>
-        {totals.coupon && (
-          <div className="flex justify-between text-green-400">
-            <span>Discount ({Math.round(totals.coupon.discountRate * 100)}%) · {totals.coupon.code}</span>
-            <span>-৳{totals.discount.toLocaleString()}</span>
-          </div>
-        )}
-        <div className="flex justify-between text-champagne-gold font-medium pt-2 border-t border-champagne-gold/15">
+        <div className="flex justify-between text-champagne-gold font-medium">
           <span className="font-serif text-base">Total</span>
           <span className="font-sans text-xl">৳{totals.total.toLocaleString()}</span>
         </div>

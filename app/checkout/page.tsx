@@ -43,7 +43,7 @@ export default function CheckoutPage() {
   const [address, setAddress] = useState<OrderAddress>(EMPTY_ADDRESS);
   const [customerErrors, setCustomerErrors] = useState<CustomerErrors>({});
   const [addressErrors, setAddressErrors] = useState<AddressErrors>({});
-  const [totals, setTotals] = useState<OrderTotals>({ subtotal: 0, discount: 0, coupon: null, total: 0 });
+  const [totals, setTotals] = useState<OrderTotals>({ subtotal: 0, total: 0 });
   const [status, setStatus] = useState<SubmitStatus>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
@@ -100,8 +100,6 @@ export default function CheckoutPage() {
       address,
       items,
       subtotal: totals.subtotal,
-      discount: totals.discount,
-      coupon: totals.coupon,
       total: totals.total,
       now: new Date(),
     });

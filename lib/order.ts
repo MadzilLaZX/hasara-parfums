@@ -30,11 +30,6 @@ export interface OrderAddress {
   notes: string;
 }
 
-export interface OrderCoupon {
-  code: string;
-  discountRate: number;
-}
-
 export type OrderPaymentMethod = "cod" | "stripe" | "sslcommerz";
 
 export interface Order {
@@ -45,8 +40,6 @@ export interface Order {
   products: OrderProduct[];
   testerSelections: OrderProduct[];
   subtotal: number;
-  discount: number;
-  coupon: OrderCoupon | null;
   total: number;
   paymentMethod: OrderPaymentMethod;
   source: "Website";
@@ -87,8 +80,6 @@ export function buildOrder(params: {
   address: OrderAddress;
   items: CartItem[];
   subtotal: number;
-  discount: number;
-  coupon: OrderCoupon | null;
   total: number;
   now: Date;
 }): Order {
@@ -101,8 +92,6 @@ export function buildOrder(params: {
     products: products.filter((p) => !p.isTester),
     testerSelections: products.filter((p) => p.isTester),
     subtotal: params.subtotal,
-    discount: params.discount,
-    coupon: params.coupon,
     total: params.total,
     paymentMethod: "cod",
     source: "Website",

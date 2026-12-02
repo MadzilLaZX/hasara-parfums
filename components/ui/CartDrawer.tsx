@@ -1,9 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { X, Trash, ArrowRight, Tag, CheckCircle, Minus, Plus, TestTube } from "@phosphor-icons/react";
+import { X, Trash, ArrowRight, Minus, Plus, TestTube } from "@phosphor-icons/react";
 import { motion, AnimatePresence } from "motion/react";
 import { useCart } from "@/context/CartContext";
 
@@ -14,24 +14,7 @@ interface Props {
 
 export default function CartDrawer({ open, onClose }: Props) {
   const router = useRouter();
-  const {
-    items,
-    removeItem,
-    updateQuantity,
-    clearCart,
-    total,
-    appliedCoupon,
-    couponError,
-    applyCoupon,
-    removeCoupon,
-    discount: discountAmount,
-    finalTotal,
-  } = useCart();
-  const [promoCode, setPromoCode] = useState("");
-
-  function applyPromo() {
-    applyCoupon(promoCode);
-  }
+  const { items, removeItem, updateQuantity, clearCart, total } = useCart();
 
   function goToCheckout() {
     if (items.length === 0) return;
@@ -189,59 +172,11 @@ export default function CartDrawer({ open, onClose }: Props) {
             {/* Footer */}
             {items.length > 0 && (
               <div className="px-6 py-6 border-t border-champagne-gold/15 space-y-4">
-                {/* Promo code */}
-                <div>
-                  <div className="flex gap-2">
-                    <div className="relative flex-1">
-                      <Tag size={13} className="absolute left-3 top-1/2 -translate-y-1/2 text-champagne-gold/40" />
-                      <input
-                        type="text"
-                        value={promoCode}
-                        onChange={(e) => setPromoCode(e.target.value)}
-                        placeholder="Promo code"
-                        disabled={!!appliedCoupon}
-                        className="w-full pl-9 pr-3 py-2.5 bg-white/5 border border-champagne-gold/20 rounded-full text-champagne-white text-xs tracking-[0.15em] uppercase font-sans placeholder:text-champagne-white/20 focus:outline-none focus:border-champagne-gold/50 disabled:opacity-50"
-                      />
-                    </div>
-                    {appliedCoupon ? (
-                      <button
-                        onClick={() => { removeCoupon(); setPromoCode(""); }}
-                        className="px-4 py-2.5 border border-red-500/40 text-red-400 text-xs tracking-[0.15em] uppercase font-sans hover:bg-red-500/10 transition-colors cursor-pointer rounded-full"
-                      >
-                        Remove
-                      </button>
-                    ) : (
-                      <button
-                        onClick={applyPromo}
-                        className="px-4 py-2.5 border border-champagne-gold/40 text-champagne-gold text-xs tracking-[0.15em] uppercase font-sans hover:bg-champagne-gold/10 transition-colors cursor-pointer rounded-full"
-                      >
-                        Apply
-                      </button>
-                    )}
-                  </div>
-                  {appliedCoupon && (
-                    <p className="font-sans text-green-400 text-xs mt-1.5 flex items-center gap-1.5">
-                      <CheckCircle size={12} weight="fill" /> {Math.round(appliedCoupon.discountRate * 100)}% discount applied!
-                    </p>
-                  )}
-                  {couponError && <p className="font-sans text-red-400 text-xs mt-1.5">{couponError}</p>}
-                </div>
-
                 {/* Totals */}
                 <div className="space-y-1.5 text-sm font-sans">
-                  <div className="flex justify-between text-champagne-white/50">
-                    <span>Subtotal</span>
-                    <span>৳{total.toLocaleString()}</span>
-                  </div>
-                  {appliedCoupon && (
-                    <div className="flex justify-between text-green-400">
-                      <span>Discount ({Math.round(appliedCoupon.discountRate * 100)}%)</span>
-                      <span>-৳{discountAmount.toLocaleString()}</span>
-                    </div>
-                  )}
-                  <div className="flex justify-between text-champagne-gold font-medium pt-2 border-t border-champagne-gold/15">
+                  <div className="flex justify-between text-champagne-gold font-medium">
                     <span className="font-serif text-base">Total</span>
-                    <span className="font-sans text-xl">৳{finalTotal.toLocaleString()}</span>
+                    <span className="font-sans text-xl">৳{total.toLocaleString()}</span>
                   </div>
                 </div>
 
